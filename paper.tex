@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.4cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{\textbf{Exact Upper Bounds on Sensitivity for Degree-4 and Degree-5 Boolean Functions}}
+\author{Serhat Tuna Atalay \\ \small Independent Research}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open question posed by N.~V.~Proskurin (\emph{arXiv:2101.08600}, Section~5, 2021) regarding the existence of a fully sensitive $10$-variable Boolean function of real polynomial degree $4$ (which would have improved Kushilevitz's $1995$ separation exponent $\log_3 6 \approx 1.63093$ to $\log_4 10 \approx 1.66096$). We prove that $\max_{\deg(f) \le 4} s(f) = \max_{\deg(f) \le 4} \mathrm{bs}(f) = 9$, with tightness witnessed by $\mathrm{NAE}_3 \circ \mathrm{NAE}_3$. The proof combines an exact rational Farkas certificate for $n \ge 11$ with an elementary modulo-$3$ contradiction ($3t = 98$) for $n = 10$. Extending the same framework to degree $5$, we prove $\max_{\deg(f) \le 5} s(f) \le \max_{\deg(f) \le 5} \mathrm{bs}(f) \le 14$ via an exact Farkas certificate for $n \ge 16$ and recursive restriction-cone elimination of all $8$ candidate weight profiles at $n = 15$. Every step is independently verified over $\mathbb{Q}$ in under one second by our zero-dependency Python verifier.
+\end{abstract}
+
+\section{Main Results}
+
+\begin{theorem}[Degree-4 Exact Bound]
+For every Boolean function $f : \{0,1\}^n \to \{0,1\}$ of real polynomial degree $\deg(f) \le 4$,
+\[
+    s(f) \le \mathrm{bs}(f) \le 9.
+\]
+This bound is tight: $\mathrm{NAE}_3 \circ \mathrm{NAE}_3$ ($n=9$) satisfies $\deg = 4$ and $s = \mathrm{bs} = 9$.
+\end{theorem}
+
+\begin{proof}
+By standard sensitivity-block-sensitivity reduction, it suffices to rule out a fully sensitive Boolean function $f:\{0,1\}^n \to \{0,1\}$ with $f(0^n) = 0$, $f(e_i) = 1$ for all $i \in [n]$, and $\deg(f) \le 4$.
+
+\textbf{Case $n \ge 11$:} Symmetrizing $f$ over $S_n$ yields a univariate polynomial $p(k) = \mathbb{E}_{|x|=k}[f(x)] \in [0,1]$ of degree $\le 4$ with $p(0)=0$ and $p(1)=1$. An exact rational Farkas certificate (verified in \texttt{verify\_proof.py}, dual RHS $= -22/349 < 0$) shows this linear system is infeasible for all $n \ge 11$.
+
+\textbf{Case $n = 10$:} Exhaustive enumeration over integer weight sums $W_k = \sum_{|x|=k} f(x) \in \{0, \dots, \binom{10}{k}\}$ consistent with $\deg(p) \le 4$, $W_0 = 0$, $W_1 = 10$ yields a \emph{unique} feasible profile:
+\[
+    (W_0, W_1, \dots, W_{10}) = (0, 10, 45, 70, 35, 0, 35, 70, 45, 10, 0).
+\]
+In particular, $W_1 = \binom{10}{1}$, $W_2 = \binom{10}{2}$, $W_8 = \binom{10}{8}$, and $W_5 = 0$, forcing $f(x)=1$ whenever $|x| \in \{1,2,8\}$ and $f(x)=0$ whenever $|x|=5$.
+
+Fix any two variables to $0$ and let $g : \{0,1\}^8 \to \{0,1\}$ be the resulting restriction (still of degree $\le 4$). For any polynomial $g$ on $\{0,1\}^8$ of degree $\le 4$ satisfying $g(0^8)=0$ and $g(x)=1$ for $|x| \in \{1,2\}$, the exact univariate degree-$\le 4$ interpolation identity on $\{0,1,2,3,5,8\}$ yields:
+\[
+    4 g(1^8) - \sum_{|F|=5} g(1_F) + 6 \sum_{|T|=3} g(1_T) = 200.
+\]
+Since $g(1^8) = 1$ (weight $8$ in $f$) and $g(1_F) = 0$ for all $|F|=5$ (weight $5$ in $f$), writing $t = \sum_{|T|=3} g(1_T) \in \mathbb{Z}$ gives:
+\[
+    4(1) - 0 + 6t = 200 \implies 6t = 196 \implies 3t = 98,
+\]
+contradicting $t \in \mathbb{Z}$.
+\end{proof}
+
+\begin{theorem}[Degree-5 Upper Bound]
+For every Boolean function $f : \{0,1\}^n \to \{0,1\}$ with $\deg(f) \le 5$,
+\[
+    s(f) \le \mathrm{bs}(f) \le 14.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Summary]
+For $n \ge 16$, an exact rational Farkas certificate (\texttt{RHS} $= -63/2251 < 0$) rules out all degree-$\le 5$ symmetrizations. For $n = 15$, exhaustive enumeration yields exactly $8$ integer weight profiles; each is eliminated via exact rational restriction-cone cascades at depths $1, 2$, and $4$ (independently verified in \texttt{verify\_proof.py}).
+\end{proof}
+
+\section{Reproducibility}
+All certificates, exact profile enumerations, and algebraic identities are checked over $\mathbb{Q}$ in under $1$ second with zero external libraries via \texttt{python3 verify\_proof.py} at \url{https://github.com/serhattunaatalay1/proskurin-deg4-refutation}.
+
+\end{document}
