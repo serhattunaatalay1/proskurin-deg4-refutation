@@ -1,6 +1,6 @@
 # proskurin-deg4-refutation
 
-Machine-verified proof of exact upper bounds on sensitivity and block sensitivity for degree-4 and degree-5 Boolean functions, resolving the open question in N. V. Proskurin (*arXiv:2101.08600*, Section 5, 2021).
+Machine-verified proof of exact upper bounds on sensitivity and block sensitivity for degree-4 and degree-5 Boolean functions, tightening the LP upper bounds $B_4 \le 10$ and $B_5 \le 15$ of J. Wellens (*Discrete Analysis* 2022:19, *arXiv:2005.00566*, Table 1) and resolving the open question in N. V. Proskurin (*arXiv:2101.08600*, Section 5, 2021).
 
 ## Results
 
